@@ -43,6 +43,23 @@ def test_first_day():
         assert Date(cal, (1, 1, 1)).days_from_epoch() == 0
 
 
+@pytest.mark.parametrize(
+    "jdn, ymd",
+    [
+        (-1, (-1, 12, 31)),
+        (0, (1, 1, 1)),
+        (59, (1, 2, 29)),
+        (60, (1, 3, 1)),
+        (1155, (4, 3, 1)),
+        (1520, (5, 2, 29)),
+    ],
+)
+def test_julian_era_leap_years(jdn, ymd):
+    cal = Calendar.registry["Julian Julian Era"]
+    assert cal.from_julian_days(jdn).ymd == ymd
+    assert cal.jdn_at_ymd(*ymd) == jdn
+
+
 def test_from_julian():
     cal = Calendar.registry["Julian A.D."]
     days = cal.jdn_at_ymd(2, 1, 1)

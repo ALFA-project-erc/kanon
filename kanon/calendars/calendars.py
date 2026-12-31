@@ -453,6 +453,10 @@ class Julian(Calendar):
     def intercalation(self, year: int) -> bool:
         if year < 0:
             year += 1
+        # Julian Era year 1 starts in 4713 BC (astronomical year -4712),
+        # so the first year of its four-year cycle is the leap year.
+        if self.era == _julian_era:
+            year -= 1
         return year % 4 == 0
 
 
@@ -574,6 +578,7 @@ Egyptian(Era("Nabonassar", 1448638))
 Egyptian(Era("Philippus", 1603398))
 
 _anno_domini = Era("A.D.", 1721424)
+_julian_era = Era("Julian Era", 0)
 
 # Julian Calendars
 Julian(_anno_domini)
@@ -589,7 +594,7 @@ Julian(_anno_domini, variant="Leap December", months_mutation=_leap_december)
 Julian(
     _anno_domini, variant="First month March", months_mutation=lambda m: m[2:] + m[:2]
 )
-Julian(Era("Julian Era", 0))
+Julian(_julian_era)
 
 # Byzantine Calendars
 Byzantine(_anno_domini)
